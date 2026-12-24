@@ -1,0 +1,34 @@
+package com.banking.transactionservice.service;
+
+import java.util.Map;
+
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.messaging.handler.annotation.Payload;
+import org.springframework.stereotype.Service;
+
+import com.banking.transactionservice.repository.TransationRepostitory;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+@Service
+@Slf4j
+@RequiredArgsConstructor
+public class TransactionEventConsumer {
+	
+	private  final TransationRepostitory transactionRepo;;
+	//@KafkaListener(topics="varification.required")
+	public void verificationRequired(@Payload Map<String,Object> payload)
+	{
+		try {
+			String accountNo=(String) payload.get("accountNo");
+			String id=(String) payload.get("transactionId");
+			String reason=(String) payload.get("reason");
+			tran
+		}
+		catch(Exception ex)
+		{
+			
+		}
+	}
+
+}

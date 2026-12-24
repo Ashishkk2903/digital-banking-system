@@ -1,0 +1,45 @@
+package com.banking.transactionservice.service;
+import java.util.List;
+
+import org.jspecify.annotations.Nullable;
+import org.springframework.stereotype.Service;
+
+import com.banking.transactionservice.client.AccountServiceClient;
+import com.banking.transactionservice.dto.TransactionResponce;
+import com.banking.transactionservice.dto.TransferRequest;
+import com.banking.transactionservice.entity.Transaction;
+import com.banking.transactionservice.repository.TransationRepostitory;
+
+import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@RequiredArgsConstructor
+@Service
+@Slf4j
+public class TransactionService {
+	
+	private  final TransationRepostitory transactionRepo;
+	private final AccountServiceClient accountServiceClient;
+	
+	public static final String TRANSACTION_INITIATED_TOPIC="transaction.initiated";
+	public static final String TRANSACTION_COMPLETED_TOPIC="transaction.completed";
+	public static final String TRANSACTION_REFUNDED_TOPIC="transaction.refunded";
+	
+
+	public TransactionResponce transfer(@Valid TransferRequest req) {
+		accountServiceClient.deductBalance(req.getAmount(),req.getSenderAccountNo());
+		Transaction transaction=
+		return null;
+	}
+	
+	public List<TransactionResponce> getTransactionHistory(String id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}
+

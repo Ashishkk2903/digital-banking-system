@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: fraud-detection-service
+
+	fraud:
+		fraud.maxtransaction-per-min=5;

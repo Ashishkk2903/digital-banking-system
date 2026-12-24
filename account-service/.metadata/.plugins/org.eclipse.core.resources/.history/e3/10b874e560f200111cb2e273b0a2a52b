@@ -1,0 +1,57 @@
+package com.banking.frauddetectionservice.service;
+
+import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import com.banking.frauddetectionservice.client.AccountServiceClient;
+import com.banking.frauddetectionservice.model.FraudCheckResult;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class FraudDetectionService {
+	
+	private final AccountServiceClient accountServiceClient;
+	private final KafkaTemplate<String, Object> kafkaTemplate;
+	private static final String VERIFICATION_REQUIRED_TOPIC="varification.required";
+	private static final String FRAUD_CHECK_SAFE_RESULT="fraud.check.safe";
+	
+	public void checkTransaction(Map<String,Object> Payload)
+	{
+		String transactionId=(String) Payload.get("transactionId");
+		String accountNo=(String) Payload.get("senderAccountNo");
+		BigDecimal amount=new BigDecimal(Payload.get("amount").toString());
+		BigDecimal balance=accountServiceClient.getBalance(id);
+		FraudCheckResult result=performFraudChecks(accountNo,amount,balance);
+		if(result.isFraud())
+		{	Map<String,Object> verificationEvent=new HashMap();
+		verificationEvent.put("accountNo", accountNo);
+		verificationEvent.put("transactionId", transactionId);
+		verificationEvent.put("reason", result.getReason());
+		verificationEvent.put("amount", amount);
+		kafkaTemplate.send(VERIFICATION_REQUIRED_TOPIC,transactionId,verificationEvent);	
+		}else {
+			Map<String,Object> TransactionSafeEvent=new HashMap();
+			TransactionSafeEvent.put("accountNo", accountNo);
+			TransactionSafeEvent.put("transactionId", transactionId);
+			TransactionSafeEvent.put("reason", null);
+			TransactionSafeEvent.put("isFraud", false);
+			kafkaTemplate.send(FRAUD_CHECK_SAFE_RESULT,transactionId,TransactionSafeEvent);
+		}
+	
+		
+		
+		
+		
+		
+		
+		
+	}
+
+}

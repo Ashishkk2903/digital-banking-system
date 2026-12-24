@@ -1,0 +1,85 @@
+package com.banking.transactionservice.service;
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.stereotype.Service;
+
+import com.banking.transactionservice.client.AccountServiceClient;
+import com.banking.transactionservice.dto.TransactionResponce;
+import com.banking.transactionservice.dto.TransferRequest;
+import com.banking.transactionservice.entity.Transaction;
+import com.banking.transactionservice.entity.TransactionStatus;
+import com.banking.transactionservice.entity.TransactionType;
+import com.banking.transactionservice.event.TransactionInitiatedEvent;
+import com.banking.transactionservice.repository.TransationRepostitory;
+
+import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@RequiredArgsConstructor
+@Service
+@Slf4j
+public class TransactionService {
+	
+	private  final TransationRepostitory transactionRepo;
+	private final AccountServiceClient accountServiceClient;
+	private final KafkaTemplate<String, Object> kafkaTemplate;
+	
+	public static final String TRANSACTION_INITIATED_TOPIC="transaction.initiated";
+	public static final String TRANSACTION_COMPLETED_TOPIC="transaction.completed";
+	public static final String TRANSACTION_REFUNDED_TOPIC="transaction.refunded";
+	
+
+	public TransactionResponce transfer(@Valid TransferRequest req) {
+		//saga:step1
+		accountServiceClient.deductBalance(req.getAmount(),req.getSenderAccountNo());
+		Transaction transaction=Transaction.builder()
+				.senderAccountNo(req.getSenderAccountNo())
+				.receiverAccountNo(req.getReceiverAccountNo())
+				.amount(req.getAmount())
+				.type(TransactionType.TRANSFER)
+				.status(TransactionStatus.PROCESSING)
+				.Description(req.getDescription())
+				.referenceNo(UUID.randomUUID().toString())
+				.build();
+		
+		Transaction savedTransaction=transactionRepo.save(transaction);
+		//saga step2:publish for fraud check
+		TransactionInitiatedEvent transactionInitiatedEvent=new 
+				TransactionInitiatedEvent(savedTransaction.getId(),
+						savedTransaction.getSenderAccountNo(), 
+					savedTransaction.getReceiverAccountNo(),
+					savedTransaction.getAmount(),
+				savedTransaction.getDescription());
+		kafkaTemplate.send(TRANSACTION_INITIATED_TOPIC,savedTransaction.getId(),transactionInitiatedEvent);
+		return mapToResponce(savedTransaction);
+	}
+	
+	private TransactionResponce mapToResponce(Transaction savedTransaction) {
+
+	    return TransactionResponce.builder()
+	            .senderAccountNo(savedTransaction.getSenderAccountNo())
+	            .receiverAccountNo(savedTransaction.getReceiverAccountNo())
+	            .amount(savedTransaction.getAmount())
+	            .type(savedTransaction.getType())
+	            .status(savedTransaction.getStatus())
+	            .Description(savedTransaction.getDescription())
+	            .failureReason(savedTransaction.getFailureReason())
+	            .referenceNo(savedTransaction.getReferenceNo())
+	            .createdAt(savedTransaction.getCreatedAt())
+	            .completedt(savedTransaction.getCompletedt())
+	            .build();
+	}
+
+	public List<TransactionResponce> getTransactionHistory(String id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}
+

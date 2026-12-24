@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<section name="java.lang.Class">
+		<item key="replaceBarOpen" value="false"/>
+		<list key="findhistory">
+			<item value="TRANSACTION_REFUNDED_TOPIC"/>
+			<item value="FRAUD_DETECTED"/>
+			<item value="TRANSACTION_COMPLETED_TOPIC"/>
+			<item value="creditBalance"/>
+			<item value="json"/>
+			<item value="getBalance"/>
+			<item value="int"/>
+			<item value="j"/>
+			<item value="PAYMENT_FAILED_TOPIC"/>
+			<item value="PAYMENT_COMPLETED_TOPIC"/>
+			<item value="raz"/>
+			<item value="redi"/>
+			<item value="fe"/>
+		</list>
+	</section>
+</section>

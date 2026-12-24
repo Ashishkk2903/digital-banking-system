@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: fraud-detection-service
+
+	fraud:
+		fraud.maxtransaction-per-min=5;
+		fraud.suspicious-amount-multiplyer=5;
+		fraud.max-balance-percentage=0.90;

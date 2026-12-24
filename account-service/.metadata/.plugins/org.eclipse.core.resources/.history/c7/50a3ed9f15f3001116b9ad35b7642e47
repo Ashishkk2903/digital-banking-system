@@ -1,0 +1,131 @@
+package com.banking.notificationservice.service;
+
+import java.util.Map;
+
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.messaging.handler.annotation.Payload;
+import org.springframework.stereotype.Service;
+
+import lombok.extern.slf4j.Slf4j;
+
+@Service
+@Slf4j
+public class NotificationService {
+	@KafkaListener(topics="transaction.otp.generated")
+	public void consumeOtpGenerated(@Payload Map<String, Object> payload)
+	{
+		        try {
+		            String accountNumber = (String) payload.get("accountNo");
+		            String otp = (String) payload.get("otp");
+		            String transactionId = (String) payload.get("transactionId");
+		            String amount = payload.get("amount").toString();
+		            String reason = (String) payload.get("reason");
+
+		            sendAlert(accountNumber,
+		                "TRANSACTION VERIFICATION REQUIRED",
+		                String.format(
+		                    "Suspicious activity detected on your account. "+
+		                    "Reason: %s "+
+		                    "A transaction of %s is pending verification. "+
+		                    "Your OTP is: %s. Valid for 5 minutes. "+
+		                    "If this wasn't you - ignore this message."
+		                )
+		            );
+		        }
+		        catch(Exception e){
+		            log.error("er" + e.getMessage());
+		        }
+	}
+	@KafkaListener(topics = "transaction.completed")
+	public void consumeTransactionCompleted(@Payload Map<String, Object>payload)
+	{
+		try {
+			String senderAccountNo=(String) payload.get("senderAccountNo");
+			String receiverAccountNo=(String) payload.get("receiverAccountNo");
+			String amount=(String) payload.get("amount");
+			sendAlert(senderAccountNo, "DEBIT_ALERT", 
+					String.format("%s debited from account %s", amount,senderAccountNo));
+			sendAlert(receiverAccountNo, "CREDIT_ALERT", 
+					String.format("%s credited from account %s", amount,receiverAccountNo));
+		}catch(Exception ex)
+		{
+			
+		}
+	}
+	
+	@KafkaListener(topics = "fraud.detected")
+	public void consumeFraudDetected(@Payload Map<String, Object>payload)
+	{
+		try {
+			String senderAccountNo=(String) payload.get("senderAccountNumber");
+			String reason=(String) payload.get("reason");
+			sendAlert(senderAccountNo, "SUSPICIOUS ACTIVITY DETECTED", 
+					String.format("Your account %s has been blocked for reason :%s",
+							senderAccountNo,reason));
+		}catch(Exception ex)
+		{
+			log.error(ex.getMessage());
+		}
+	}
+	
+	@KafkaListener(topics = "transaction.refunded")
+	public void consumeRefundTransaction(@Payload Map<String, Object>payload)
+	{
+		try {
+			String senderAccountNumber=(String) payload.get("senderAccountNumber");
+			String amount=(String) payload.get("amount");
+			String reason=(String) payload.get("reason");
+			sendAlert(senderAccountNumber, "REFUND PROCESSED", 
+					String.format("Your transactin of  %s has been cancled and %s"
+							+ "has been refunded to acccount."
+							+ "transaction cancled due to: %s",
+							senderAccountNumber,amount,reason));
+		}catch(Exception ex)
+		{
+			log.error(ex.getMessage());
+		}
+	}
+	
+	@KafkaListener(topics = "payment.completed")
+	public void consumePaymentCompleted(@Payload Map<String, Object>payload)
+	{
+		try {
+			String accountNumber=(String) payload.get("accountNumber");
+			String amount=(String) payload.get("amount");
+			sendAlert(accountNumber, "PAYMENT SUCCESSFUL", 
+					String.format("Payment of  %s completed"
+							+ "RAZORPAY  id: %s",
+							accountNumber,payload.get("razorpayPaymentId")));
+		}catch(Exception ex)
+		{
+			log.error(ex.getMessage());
+		}
+	}
+	
+	@KafkaListener(topics = "payment.failed")
+	public void consumePaymentFailed(@Payload Map<String, Object>payload)
+	{
+		try {
+			String accountNumber=(String) payload.get("accountNumber");
+			String amount=(String) payload.get("amount");
+			sendAlert(accountNumber, "PAYMENT SUCCESSFUL", 
+					String.format("Payment of  %s completed"
+							+ "RAZORPAY  id: %s",
+							accountNumber,payload.get("razorpayPaymentId")));
+		}catch(Exception ex)
+		{
+			log.error(ex.getMessage());
+		}
+	}
+
+
+	private void sendAlert(String accountNumber, String subject, String msg) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	
+	
+	
+
+}

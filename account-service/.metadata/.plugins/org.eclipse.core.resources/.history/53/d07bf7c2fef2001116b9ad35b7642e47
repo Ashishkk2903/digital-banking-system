@@ -1,0 +1,14 @@
+package com.banking.paymentservice.dto;
+
+import java.math.BigDecimal;
+
+public class PaymentResponce {
+    private String paymentId;
+    private String razorpayOrderId;
+    private String razorpayPaymentId;
+    private String accountNumber;
+    private BigDecimal amount;
+    private String currency;
+    private String status;
+    private String razorPayKeyid;
+}

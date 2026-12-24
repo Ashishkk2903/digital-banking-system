@@ -1,0 +1,29 @@
+package com.banking.transactionservice.entity;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Data
+@AllArgsConstructor
+@Table(name="transaction")
+public class Transaction {
+	private String id;
+	private String senderAccountNo;
+	private String receiverAccountNo;
+	private BigDecimal amount;
+	private TransactionType type;
+	private TransactionStatus status;
+	private String Description;
+	private String failureReason;
+	private String referenceNo;
+	private LocalDateTime createdAt;
+	private LocalDateTime completedt;
+
+}

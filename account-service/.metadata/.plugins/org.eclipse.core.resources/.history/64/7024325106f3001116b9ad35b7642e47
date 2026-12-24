@@ -1,0 +1,16 @@
+package com.banking.paymentservice.service;
+
+import org.jspecify.annotations.Nullable;
+
+import com.banking.paymentservice.dto.CreatePaymentRequest;
+
+import jakarta.validation.Valid;
+
+public class PaymentService {
+
+	public @Nullable Object createPaymentOrder(@Valid CreatePaymentRequest createPaymentRequest) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

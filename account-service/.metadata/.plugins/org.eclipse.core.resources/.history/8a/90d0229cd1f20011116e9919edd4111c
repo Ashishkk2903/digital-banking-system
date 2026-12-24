@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: fraud-detection-service
+
+	fraud:
+		fraud.maxtransaction-per-min=5;
+		fraud.suspicious-amount-multiplyer=5;

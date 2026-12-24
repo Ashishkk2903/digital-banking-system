@@ -1,0 +1,27 @@
+package com.banking.paymentservice.service;
+
+import org.jspecify.annotations.Nullable;
+import org.springframework.stereotype.Service;
+
+import com.banking.paymentservice.dto.CreatePaymentRequest;
+import com.banking.paymentservice.repository.PaymentRepo;
+
+import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
+
+@Service
+@Data
+@RequiredArgsConstructor
+public class PaymentService {
+	
+	private final PaymentRepo paymentRepo;
+
+	public @Nullable Object createPaymentOrder(@Valid CreatePaymentRequest createPaymentRequest) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

@@ -1,0 +1,15 @@
+package com.banking.frauddetectionservice.client;
+
+import java.math.BigDecimal;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
+
+public interface AccountServiceClient {
+	
+	public BigDecimal getBalance(@PathVariable String id);
+	
+	
+
+}

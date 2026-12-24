@@ -1,0 +1,25 @@
+package com.banking.frauddetectionservice.service;
+
+import java.util.Map;
+
+import org.springframework.messaging.handler.annotation.Payload;
+import org.springframework.stereotype.Service;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class FraudDetectionEventConsumer {
+	private final FraudDetectionService fraudDetectionService;
+	
+	public void consumeTransacationInitiated(@Payload Map<String,Object> payload)
+	{
+		try {
+			fraudDetectionService.checkTransaction(payload);
+		}catch(Exception ex){
+			
+		}
+		
+	}
+
+}

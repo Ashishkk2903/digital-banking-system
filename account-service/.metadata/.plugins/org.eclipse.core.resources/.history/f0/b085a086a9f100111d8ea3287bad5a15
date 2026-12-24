@@ -1,0 +1,50 @@
+
+spring:
+  application:
+    name: account-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/banking_db?createDatabaseIfNotExist=true
+    username: root
+    password: "12345"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+		
+	kafka:
+		bootstrap-servers: localhost:9092
+consumer:
+	group-id:account-service-group
+auto-offset-rest:earlist
+key-deserialzier:stringdecerilizer
+value-deserializer:jsonserializer
+properties:
+	json:
+trusted:
+packages:"*"
+value:
+	default:
+type:java.util.hasmap
+
+
+producer:
+	keyserielzer:stringserializer
+value-serielizer:jsonserializer
+
+management:
+	endpoints:
+web:
+exposure:
+include:heallth,info	
+
+server:
+  port: 8080

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<typeInfoHistroy>
+    <typeInfo handle="=account-service/C:\/Users\/ashis\/.m2\/repository\/org\/hibernate\/orm\/hibernate-core\/7.4.15.Final\/hibernate-core-7.4.15.Final.jar=/maven.pomderived=/true=/=/maven.groupId=/org.hibernate.orm=/=/maven.artifactId=/hibernate-core=/=/maven.version=/7.4.15.Final=/=/maven.scope=/compile=/=/maven.pomderived=/true=/&lt;org.hibernate.dialect(MySQLDialect.class[MySQLDialect" modifiers="33" timestamp="1796542054389"/>
+    <typeInfo handle="=payment-service/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.banking.paymentservice.entity{Payment.java[Payment" modifiers="1" timestamp="1796736776720"/>
+    <typeInfo handle="=fraud-detection-service/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.banking.frauddetectionservice.service{FraudDetectionService.java[FraudDetectionService" modifiers="1" timestamp="1796909305702"/>
+    <typeInfo handle="=fraud-detection-service/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.banking.frauddetectionservice.client{AccountServiceClient.java[AccountServiceClient" modifiers="513" timestamp="1796909005985"/>
+    <typeInfo handle="=account-service/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.banking.account_service.service{AccountService.java[AccountService" modifiers="1" timestamp="1796912766255"/>
+</typeInfoHistroy>

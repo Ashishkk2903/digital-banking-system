@@ -1,0 +1,62 @@
+package com.banking.account_service.service;
+
+
+import java.math.BigDecimal;
+
+
+import org.springframework.stereotype.Service;
+
+import com.banking.account_service.dto.AccountResponce;
+import com.banking.account_service.dto.CreateAccountReq;
+import com.banking.account_service.globalexception.AccountAlreadyExistsException;
+import com.banking.account_service.repository.AccountRepository;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@Service
+@Slf4j
+@RequiredArgsConstructor
+public class AccountService {
+	
+	private final AccountRepository accountRepository;
+
+	public AccountResponce createAcc(CreateAccountReq req) {
+		if(accountRepository.existsByEmail(req.getEmail()))
+			{
+			throw new  AccountAlreadyExistsException("account with these email  is alredy exist");
+			};
+		
+		
+		return null;
+	}
+
+	public AccountResponce getAcc(String id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public BigDecimal getBalance(String id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public String blockAcc(String id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public String deductbal(String id, BigDecimal amount) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public String creditBalance(String id, BigDecimal amount) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	
+	
+
+}

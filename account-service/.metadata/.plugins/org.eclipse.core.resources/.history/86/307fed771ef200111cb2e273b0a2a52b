@@ -1,0 +1,11 @@
+package com.banking.transactionservice.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.banking.account_service.entity.Account;
+import com.banking.transactionservice.entity.Transaction;
+@Repository
+public class TransationRepostitory extends JpaRepository<Transaction, String> {
+
+}

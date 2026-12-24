@@ -1,0 +1,34 @@
+package com.banking.frauddetectionservice.service;
+
+import java.math.BigDecimal;
+import java.util.Map;
+
+import org.springframework.stereotype.Service;
+
+import com.banking.frauddetectionservice.client.AccountServiceClient;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class FraudDetectionService {
+	
+	private final AccountServiceClient accountServiceClient;
+	
+	public void checkTransaction(Map<String,Object> Payload)
+	{
+		String id=(String) Payload.get("transactionId");
+		String accountNo=(String) Payload.get("senderAccountNo");
+		BigDecimal amount=new BigDecimal(Payload.get("amount").toString());
+		BigDecimal balance=accountServiceClient.getBalance(id);
+		
+		
+		
+		
+		
+		
+		
+		
+	}
+
+}

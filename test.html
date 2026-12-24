@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banking System API Tester</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.config, .panel {
+    background: white;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+h2 { margin-top: 0; font-size: 19px; }
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+button {
+    border: 0;
+    padding: 11px 17px;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+button:hover { opacity: .85; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.response {
+    background: #0f172a;
+    color: #86efac;
+    padding: 18px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 120px;
+    font-family: monospace;
+}
+
+small { color: #64748b; }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏦 Banking System</h1>
+    <p>REST API Testing Dashboard</p>
+</header>
+
+<div class="container">
+
+<div class="config">
+    <h2>API Configuration</h2>
+    <label>Base URL</label>
+    <input id="baseUrl" value="http://localhost:8080">
+    <small>Change the port according to your running service.</small>
+</div>
+
+<div class="grid">
+
+<div class="panel">
+<h2>Create Account</h2>
+<input id="holder" placeholder="Account holder name">
+<select id="accountType">
+    <option value="SAVINGS">SAVINGS</option>
+    <option value="CURRENT">CURRENT</option>
+</select>
+<input id="initialBalance" type="number" placeholder="Initial balance">
+<button onclick="createAccount()">Create Account</button>
+</div>
+
+<div class="panel">
+<h2>Get Account</h2>
+<input id="getAccountId" placeholder="Account number">
+<button onclick="getAccount()">Get Account Details</button>
+</div>
+
+<div class="panel">
+<h2>Credit Balance</h2>
+<input id="creditId" placeholder="Account number">
+<input id="creditAmount" type="number" placeholder="Amount">
+<button onclick="credit()">Credit</button>
+</div>
+
+<div class="panel">
+<h2>Debit Balance</h2>
+<input id="debitId" placeholder="Account number">
+<input id="debitAmount" type="number" placeholder="Amount">
+<button onclick="debit()">Debit</button>
+</div>
+
+<div class="panel">
+<h2>Fund Transfer</h2>
+<input id="sender" placeholder="Sender account number">
+<input id="receiver" placeholder="Receiver account number">
+<input id="transferAmount" type="number" placeholder="Amount">
+<button onclick="transfer()">Transfer Money</button>
+</div>
+
+<div class="panel">
+<h2>Transaction History</h2>
+<input id="historyId" placeholder="Account number">
+<button onclick="history()">Get Transactions</button>
+</div>
+
+</div>
+
+<div class="panel">
+<h2>API Response</h2>
+<div id="status">Waiting for API request...</div>
+<br>
+<div class="response" id="response">Response will appear here...</div>
+</div>
+
+</div>
+
+<script>
+
+const base = () =>
+    document.getElementById("baseUrl").value.replace(/\/+$/, "");
+
+async function api(method, endpoint, body = null) {
+    const output = document.getElementById("response");
+    const status = document.getElementById("status");
+
+    output.textContent = "Loading...";
+    status.textContent = "Sending request...";
+
+    try {
+        const options = {
+            method,
+            headers: { "Content-Type": "application/json" }
+        };
+
+        if (body !== null) {
+            options.body = JSON.stringify(body);
+        }
+
+        const result = await fetch(base() + endpoint, options);
+        const text = await result.text();
+
+        status.textContent =
+            `HTTP ${result.status} - ${result.statusText}`;
+
+        try {
+            output.textContent =
+                JSON.stringify(JSON.parse(text), null, 2);
+        } catch {
+            output.textContent = text || "Empty response";
+        }
+
+    } catch (error) {
+        status.textContent = "Connection / CORS Error";
+        output.textContent = error.message;
+    }
+}
+
+// Change endpoint paths and JSON fields to match your controllers.
+
+function createAccount() {
+    api("POST", "/api/v1/account/create", {
+        accountHolderName: document.getElementById("holder").value,
+        accountType: document.getElementById("accountType").value,
+        balance: Number(document.getElementById("initialBalance").value)
+    });
+}
+
+function getAccount() {
+    const id = document.getElementById("getAccountId").value;
+    api("GET", "/api/v1/account/" + encodeURIComponent(id));
+}
+
+function credit() {
+    const id = document.getElementById("creditId").value;
+    const amount = Number(document.getElementById("creditAmount").value);
+
+    api("PUT", "/api/v1/account/credit/" + encodeURIComponent(id),
+        { amount });
+}
+
+function debit() {
+    const id = document.getElementById("debitId").value;
+    const amount = Number(document.getElementById("debitAmount").value);
+
+    api("PUT", "/api/v1/account/debit/" + encodeURIComponent(id),
+        { amount });
+}
+
+function transfer() {
+    api("POST", "/api/v1/transaction/transfer", {
+        senderAccountNo: document.getElementById("sender").value,
+        receiverAccountNo: document.getElementById("receiver").value,
+        amount: Number(document.getElementById("transferAmount").value)
+    });
+}
+
+function history() {
+    const id = document.getElementById("historyId").value;
+    api("GET", "/api/v1/transaction/" + encodeURIComponent(id));
+}
+
+</script>
+
+</body>
+</html>
